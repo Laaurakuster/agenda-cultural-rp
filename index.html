@@ -21,7 +21,7 @@
    PICTURE: a large month calendar with dots per day; the clicked day's list opens below
    COLOUR and TYPE: wine #572932 dominant, olivine #666B54 support, mostarda and rosa accents; Bowlby One painted-sign titles, Caveat Brush notes, Archivo body
    LAYOUT: wine header with filters, full-width calendar, day list under it, list view toggle, form below */
-:root{color-scheme:light dark;--bg:light-dark(#fffaf1,#151213);--ink:light-dark(#21161a,#f1ecec);--mute:light-dark(#66605a,#b5aeab);--line:light-dark(#e5e3dc,#3a3233);--card:light-dark(#f6f6f1,#1f1a1b);--terra:#572932;--oliva:#666B54;--mostarda:#e2a52b;--rosa:#e5788e;--paper:light-dark(#fffaf1,#151213);--ipe:light-dark(#666B54,#c3c8ab);--c-show:light-dark(#c93f62,#f08aa0);--c-teatro:light-dark(#7a3f86,#cfa3dc);--c-danca:light-dark(#d0582a,#f2a173);--c-feira:light-dark(#c98a10,#e9bd5c);--c-oficina:light-dark(#1d7f76,#6fd0c4);--c-outros:light-dark(#666B54,#b9bf9c);--c-edital:light-dark(#2d5c8c,#94b6cc)}
+:root{color-scheme:light dark;--bg:light-dark(#fffaf1,#151213);--ink:light-dark(#21161a,#f1ecec);--mute:light-dark(#66605a,#b5aeab);--line:light-dark(#e5e3dc,#3a3233);--card:light-dark(#f6f6f1,#1f1a1b);--terra:#572932;--oliva:#666B54;--mostarda:#e2a52b;--rosa:#e5788e;--paper:light-dark(#fffaf1,#151213);--ipe:light-dark(#666B54,#c3c8ab);--c-show:light-dark(#c93f62,#f08aa0);--c-teatro:light-dark(#7a3f86,#cfa3dc);--c-danca:light-dark(#d0582a,#f2a173);--c-feira:light-dark(#c98a10,#e9bd5c);--c-oficina:light-dark(#1d7f76,#6fd0c4);--c-captacao:light-dark(#3f3a8f,#aaa5ee);--c-outros:light-dark(#666B54,#b9bf9c);--c-edital:light-dark(#2d5c8c,#94b6cc)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
@@ -119,6 +119,7 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--ipe);outline-offset
 .due{display:inline-block;margin-left:6px;font-size:13px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--oliva);color:#fff}
 .rm{margin-left:10px;font-size:13px;border:1px solid var(--line);background:none;border-radius:8px;padding:4px 10px;color:var(--mute)}
 .empty{padding:28px 0;color:var(--mute)}
+.sech{font-size:32px;margin:28px 0 4px}.secn{color:var(--mute);max-width:68ch;margin:0 0 6px}
 .note{font-size:13px;color:var(--mute);margin-top:18px}
 </style>
 <main class="band"><div class="wrap">
@@ -187,13 +188,13 @@ footer{padding:64px max(5vw,16px) 36px;font-size:13px;color:#efe2e4;background:v
   <h2>Sugerir evento ou edital</h2>
   <p>Conhece algo que não está aqui? Envie pelo formulário. A sugestão passa por aprovação antes de aparecer na agenda.</p>
   <form id="f" novalidate>
-    <label>Tipo<select id="f-tipo"><option value="show">Show / música</option><option value="teatro">Teatro</option><option value="danca">Dança</option><option value="feira">Feira de artesanato</option><option value="oficina">Oficina</option><option value="outros">Outro evento</option><option value="edital">Edital</option></select></label>
+    <label>Tipo<select id="f-tipo"><option value="show">Show / música</option><option value="teatro">Teatro</option><option value="danca">Dança</option><option value="feira">Feira de artesanato</option><option value="oficina">Oficina</option><option value="outros">Outro evento</option><option value="edital">Edital</option><option value="captacao">Captação – Lei de incentivo</option></select></label>
     <label>Nome<input id="f-titulo" required maxlength="140"></label>
     <label class="ev">Data de início<input id="f-inicio" type="date"></label>
     <label class="ev">Data de término (opcional)<input id="f-fim" type="date"></label>
     <label class="ev">Horário<input id="f-hora" placeholder="20h" maxlength="40"></label>
     <label class="ev">Local<input id="f-local" maxlength="140"></label>
-    <label class="ed" hidden>Inscrições até<input id="f-prazo" type="date"></label>
+    <label class="ed" hidden>Inscrições até (em captação, deixe em branco se for fluxo contínuo)<input id="f-prazo" type="date"></label>
     <label class="ed" hidden>Abrangência<input id="f-abr" placeholder="Nacional, SP, municipal…" maxlength="80"></label>
     <label>Preço / valor<input id="f-preco" placeholder="Gratuito, R$ 40, até R$ 50 mil…" maxlength="80"></label>
     <label>Link oficial<input id="f-link" type="url" placeholder="https://"></label>
@@ -225,7 +226,7 @@ footer{padding:64px max(5vw,16px) 36px;font-size:13px;color:#efe2e4;background:v
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 {
-const CATS={show:['Shows','--c-show'],teatro:['Teatro','--c-teatro'],danca:['Dança','--c-danca'],feira:['Feiras','--c-feira'],oficina:['Oficinas','--c-oficina'],outros:['Outros','--c-outros'],edital:['Editais','--c-edital']};
+const CATS={show:['Shows','--c-show'],teatro:['Teatro','--c-teatro'],danca:['Dança','--c-danca'],feira:['Feiras','--c-feira'],oficina:['Oficinas','--c-oficina'],outros:['Outros','--c-outros'],edital:['Editais','--c-edital'],captacao:['Captação – Lei de incentivo','--c-captacao']};
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safe=u=>typeof u==='string'&&/^https:\/\//.test(u)?u:'';
@@ -238,14 +239,15 @@ let sb=null,base=[],extras=[],flyers={},hidden=new Set(),pendRows=[];
 let filt=new Set(Object.keys(CATS));
 let month=new Date();month=new Date(month.getFullYear(),month.getMonth(),1);
 
-function span(it){return it.tipo==='edital'?[it.prazo,it.prazo]:[it.inicio,it.fim||it.inicio]}
-function vis(){return items.filter(it=>CATS[it.tipo]&&filt.has(it.tipo)&&span(it)[0]&&(!q||[it.titulo,it.local,it.descricao,it.area].join(' ').toLowerCase().includes(q)))}
-function on(it,day){const[s,e]=span(it);return s<=day&&day<=e}
+const isEd=t=>t==='edital'||t==='captacao';
+function span(it){return isEd(it.tipo)?(it.continuo?[null,null]:[it.prazo,it.prazo]):[it.inicio,it.fim||it.inicio]}
+function vis(){return items.filter(it=>CATS[it.tipo]&&filt.has(it.tipo)&&(span(it)[0]||it.continuo)&&(!q||[it.titulo,it.local,it.descricao,it.area].join(' ').toLowerCase().includes(q)))}
+function on(it,day){const[s,e]=span(it);return !!s&&s<=day&&day<=e}
 
 function chips(){
   const all=filt.size===Object.keys(CATS).length;
   $('#chips').innerHTML=`<button class="chip todos" data-k="__all" aria-pressed="${all}" style="--k:#fffaf1"><i></i>Todos</button>`+Object.entries(CATS).map(([k,[n,c]])=>`<button class="chip" data-k="${k}" aria-pressed="${filt.has(k)&&!all}" style="--k:var(${c})"><i></i>${n}</button>`).join('');
-  $('#legend').innerHTML=Object.entries(CATS).map(([k,[n,c]])=>`<span style="--k:var(${c})"><i></i>${n}${k==='edital'?' (prazo)':''}</span>`).join('');
+  $('#legend').innerHTML=Object.entries(CATS).map(([k,[n,c]])=>`<span style="--k:var(${c})"><i></i>${n}${isEd(k)?' (prazo)':''}</span>`).join('');
 }
 function cal(){
   $('#mlabel').textContent=month.toLocaleDateString('pt-BR',{month:'long',year:'numeric'}).replace(/^./,c=>c.toUpperCase());
@@ -263,9 +265,11 @@ function cal(){
 function card(it){
   const [n,c]=CATS[it.tipo],l=safe(it.link);
   let meta;
-  if(it.tipo==='edital'){
+  if(isEd(it.tipo)&&it.continuo){
+    meta=`<span class="nw">Inscrições contínuas</span>${it.abrangencia?' · '+esc(it.abrangencia):''}`;
+  }else if(isEd(it.tipo)){
     const left=Math.round((pd(it.prazo)-pd(TODAY))/864e5);
-    meta=`<span class="nw">Inscrições até ${esc(fmt(it.prazo,{day:'numeric',month:'short',year:'numeric'}))}</span>${left>=0?`<span class="due">${left===0?'último dia':left===1?'falta 1 dia':'faltam '+left+' dias'}</span>`:''}${it.abrangencia?' · '+esc(it.abrangencia):''}`;
+    meta=`<span class="nw">Inscrições até ${esc(fmt(it.prazo,{day:'numeric',month:'short',year:'numeric'}))}</span>${left>=0?`<span class="due">${left===0?'último dia':left===1?'falta 1 dia':'faltam '+left+' dias'}</span>`:''}${it.abrangencia?' · '+esc(it.abrangencia):''}${it.leis?' · '+esc(it.leis):''}`;
   }else{
     const range=it.fim&&it.fim!==it.inicio?`<span class="nw">${esc(fmt(it.inicio,{day:'numeric',month:'short'}))} a ${esc(fmt(it.fim,{day:'numeric',month:'short'}))}</span> · `:'';
     meta=range+[it.hora&&`<span class="nw">${esc(it.hora)}</span>`,it.local&&esc(it.local)].filter(Boolean).join(' · ');
@@ -287,14 +291,17 @@ function list(){
     const ev=v.filter(it=>on(it,sel));
     h=ev.length?grp(sel,'',ev.sort((a,b)=>(a.hora||'').localeCompare(b.hora||''))):'';
   }else{
-    $('#lt').textContent=filt.size===1&&filt.has('edital')?'Editais abertos':'Próximos eventos';
-    const ev=v.filter(it=>it.tipo!=='edital'&&span(it)[1]>=TODAY);
+    $('#lt').textContent=[...filt].every(isEd)?(filt.size===1&&filt.has('captacao')?'Captação – Lei de incentivo':'Editais abertos'):'Próximos eventos';
+    const ev=v.filter(it=>!isEd(it.tipo)&&span(it)[1]>=TODAY);
     const now=ev.filter(it=>it.inicio<TODAY).sort((a,b)=>span(a)[1].localeCompare(span(b)[1]));
     if(now.length)h+=grp(TODAY,'Em cartaz',now);
     const by={};ev.filter(it=>it.inicio>=TODAY).forEach(it=>(by[it.inicio]??=[]).push(it));
     Object.keys(by).sort().forEach(k=>h+=grp(k,'',by[k].sort((a,b)=>(a.hora||'').localeCompare(b.hora||''))));
-    const ed=v.filter(it=>it.tipo==='edital'&&it.prazo>=TODAY).sort((a,b)=>a.prazo.localeCompare(b.prazo));
-    if(ed.length)h+=`<h2 style="font-size:32px;margin:28px 0 4px">Editais com inscrições abertas</h2>`+ed.map(it=>grp(it.prazo,'',[it])).join('');
+    const sec=(t,title,note)=>{const ed=v.filter(it=>it.tipo===t&&!it.continuo&&it.prazo>=TODAY).sort((a,b)=>a.prazo.localeCompare(b.prazo));const co=v.filter(it=>it.tipo===t&&it.continuo);
+      if(!ed.length&&!co.length)return '';
+      return `<h2 class="sech">${title}</h2>${note?`<p class="secn">${note}</p>`:''}`+ed.map(it=>grp(it.prazo,'',[it])).join('')+(co.length?grp(TODAY,'Fluxo contínuo',co):'')};
+    h+=sec('edital','Editais com inscrições abertas','');
+    h+=sec('captacao','Captação – Lei de incentivo','Empresas que patrocinam projetos já aprovados em leis de incentivo (Lei Rouanet, ProAC ICMS e outras). Em geral é preciso ter o projeto aprovado e com prazo de captação vigente.');
   }
   $('#list').innerHTML=h||`<p class="empty">${sel?'Nenhuma atividade neste dia com os filtros escolhidos. Clique em outro dia com bolinhas.':'Nada encontrado com esses filtros.'}</p>`;
 }
@@ -307,9 +314,9 @@ function modal(){
   const t=$('#m-tag');t.textContent=it.area||n;t.style.setProperty('--k',`var(${c})`);
   $('#m-t').textContent=it.titulo||'';
   const f=[];
-  if(it.tipo==='edital'){f.push(['Inscrições até',fmt(it.prazo,{day:'numeric',month:'long',year:'numeric'})]);if(it.abrangencia)f.push(['Abrangência',it.abrangencia])}
+  if(isEd(it.tipo)){f.push(['Inscrições',it.continuo?'Contínuas (sem prazo fixo)':'até '+fmt(it.prazo,{day:'numeric',month:'long',year:'numeric'})]);if(it.leis)f.push(['Leis aceitas',it.leis]);if(it.abrangencia)f.push(['Abrangência',it.abrangencia])}
   else{f.push(['Quando',it.fim&&it.fim!==it.inicio?fmt(it.inicio,{day:'numeric',month:'long'})+' a '+fmt(it.fim,{day:'numeric',month:'long'}):fmt(it.inicio,{weekday:'long',day:'numeric',month:'long'})]);if(it.hora)f.push(['Horário',it.hora]);if(it.local)f.push(['Onde',it.local])}
-  if(it.preco)f.push([it.tipo==='edital'?'Valor':'Entrada',it.preco]);
+  if(it.preco)f.push([isEd(it.tipo)?'Valor':'Entrada',it.preco]);
   $('#m-facts').innerHTML=f.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');
   const fl=$('#m-fly'),fu=it.flyer&&blobOk(it.flyer.url)?it.flyer.url:'';fl.hidden=!fu;if(fu){fl.src=fu;fl.alt='Flyer de '+(it.titulo||'')}else fl.removeAttribute('src');
   $('#m-desc').textContent=it.descricao||'Ainda sem descrição. Veja os detalhes no link abaixo.';
@@ -353,7 +360,7 @@ chips();let m0='cal';try{m0=localStorage.getItem('rp-mode')||'cal'}catch(_){}set
 {const cols=['#e2a52b','#e5788e','#9aa07f','#f3e6d8','#6f9fd0','#c93f62'];let g='';for(let i=0;i<30;i++){const x=10+i*40,y=6+Math.sin(i/29*Math.PI*2)*8*-1+((x/1200)<.5?(x/600)*12:(1-(x-600)/600)*2);g+=`<use href="#bd" x="${x}" y="${y.toFixed(1)}" fill="${cols[i%cols.length]}"/>`}$('#flags').innerHTML=g}
 // form
 const tipoSel=$('#f-tipo');
-tipoSel.addEventListener('change',()=>{const ed=tipoSel.value==='edital';document.querySelectorAll('.ev').forEach(x=>x.hidden=ed);document.querySelectorAll('.ed').forEach(x=>x.hidden=!ed)});
+tipoSel.addEventListener('change',()=>{const ed=isEd(tipoSel.value);document.querySelectorAll('.ev').forEach(x=>x.hidden=ed);document.querySelectorAll('.ed').forEach(x=>x.hidden=!ed)});
 const msg=t=>$('#f-msg').textContent=t;
 let fFile=null,fUrl=null;
 function setFly(f){if(fUrl){URL.revokeObjectURL(fUrl);fUrl=null}fFile=f||null;$('#f-fname').textContent=f?f.name:'Nenhum arquivo selecionado';$('#f-clear').hidden=!f;const p=$('#f-prev');if(f){fUrl=URL.createObjectURL(f);p.src=fUrl;p.hidden=false}else{p.hidden=true;p.removeAttribute('src');$('#f-flyer').value=''}}
@@ -363,9 +370,9 @@ $('#f').addEventListener('submit',async e=>{
   e.preventDefault();
   const g=id=>$('#'+id).value.trim(),t=tipoSel.value;
   const it={tipo:t,titulo:g('f-titulo'),preco:g('f-preco'),link:g('f-link'),descricao:g('f-desc'),contato:g('f-contato'),enviadoEm:new Date().toISOString()};
-  if(t==='edital'){it.prazo=g('f-prazo');it.abrangencia=g('f-abr')}else{it.inicio=g('f-inicio');it.fim=g('f-fim');it.hora=g('f-hora');it.local=g('f-local')}
+  if(isEd(t)){it.prazo=g('f-prazo');it.abrangencia=g('f-abr');if(t==='captacao'&&!it.prazo)it.continuo=true}else{it.inicio=g('f-inicio');it.fim=g('f-fim');it.hora=g('f-hora');it.local=g('f-local')}
   if(!it.titulo)return msg('Dê um nome ao evento ou edital.');
-  if(t==='edital'?!it.prazo:!it.inicio)return msg(t==='edital'?'Informe até quando vão as inscrições.':'Informe a data de início.');
+  if(t==='edital'?!it.prazo:(!isEd(t)&&!it.inicio))return msg(t==='edital'?'Informe até quando vão as inscrições.':'Informe a data de início.');
   if(it.link&&!safe(it.link))return msg('O link precisa começar com https://');
   if(!sb)return msg('O envio de sugestões ainda está sendo configurado. Tente de novo em breve.');
   msg('Enviando…');
