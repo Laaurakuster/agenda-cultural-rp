@@ -21,7 +21,7 @@
    PICTURE: a large month calendar with dots per day; the clicked day's list opens below
    COLOUR and TYPE: wine #572932 dominant, olivine #666B54 support, mostarda and rosa accents; Bowlby One painted-sign titles, Caveat Brush notes, Archivo body
    LAYOUT: wine header with filters, full-width calendar, day list under it, list view toggle, form below */
-:root{color-scheme:light dark;--bg:light-dark(#fffaf1,#151213);--ink:light-dark(#21161a,#f1ecec);--mute:light-dark(#66605a,#b5aeab);--line:light-dark(#e5e3dc,#3a3233);--card:light-dark(#f6f6f1,#1f1a1b);--terra:#572932;--oliva:#666B54;--mostarda:#e2a52b;--rosa:#e5788e;--paper:light-dark(#fffaf1,#151213);--ipe:light-dark(#666B54,#c3c8ab);--c-show:light-dark(#c93f62,#f08aa0);--c-teatro:light-dark(#7a3f86,#cfa3dc);--c-danca:light-dark(#d0582a,#f2a173);--c-feira:light-dark(#c98a10,#e9bd5c);--c-oficina:light-dark(#1d7f76,#6fd0c4);--c-captacao:light-dark(#3f3a8f,#aaa5ee);--c-outros:light-dark(#666B54,#b9bf9c);--c-edital:light-dark(#2d5c8c,#94b6cc)}
+:root{color-scheme:light dark;--bg:light-dark(#fffaf1,#151213);--ink:light-dark(#21161a,#f1ecec);--mute:light-dark(#66605a,#b5aeab);--line:light-dark(#e5e3dc,#3a3233);--card:light-dark(#f6f6f1,#1f1a1b);--terra:#572932;--oliva:#666B54;--mostarda:#e2a52b;--rosa:#e5788e;--paper:light-dark(#fffaf1,#151213);--ipe:light-dark(#666B54,#c3c8ab);--c-show:light-dark(#c93f62,#f08aa0);--c-teatro:light-dark(#7a3f86,#cfa3dc);--c-danca:light-dark(#d0582a,#f2a173);--c-feira:light-dark(#c98a10,#e9bd5c);--c-oficina:light-dark(#1d7f76,#6fd0c4);--c-captacao:light-dark(#3f3a8f,#aaa5ee);--c-festival:light-dark(#4f7a28,#a9d07a);--c-outros:light-dark(#666B54,#b9bf9c);--c-edital:light-dark(#2d5c8c,#94b6cc)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
@@ -46,6 +46,8 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--ipe);outline-offset
 .bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center;max-width:860px}
 .chip{min-height:44px;padding:0 18px 0 8px;border:2px solid #ffffff59;border-radius:99px;background:transparent;color:#fff;font-weight:700;display:inline-flex;align-items:center;gap:9px;transition:transform .15s,background .15s}
 .chip:hover{transform:translateY(-2px)}
+#chips{flex-direction:column;align-items:stretch;gap:16px}.fgrp{display:flex;flex-direction:column;gap:8px;align-items:flex-start}.fchips{display:flex;flex-wrap:wrap;gap:10px}
+.flab{background:none;border:0;padding:0;color:#fff;font-family:inherit;font-weight:700;font-size:13px;line-height:1.2;letter-spacing:.08em;text-transform:uppercase;opacity:.85;border-bottom:2px solid transparent;cursor:pointer}.flab:hover,.flab[aria-pressed=true]{opacity:1;border-bottom-color:#fff}
 .chip i{width:26px;height:26px;border-radius:50%;background:var(--k);box-shadow:inset 0 0 0 2px #ffffffaa}
 .chip i{display:grid;place-items:center;font-style:normal;font-size:14px;line-height:1}.chip[aria-pressed=true] i::after{content:'✓'}
 .chip[aria-pressed=true]{background:var(--k);border-color:var(--k);color:#fff}.chip[aria-pressed=true] i{background:#ffffff33;box-shadow:inset 0 0 0 2px #fff}
@@ -73,7 +75,7 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--ipe);outline-offset
   </svg>
   <div class="wrap">
   <h1 class="sign"><small>agenda cultural de</small>Ribeirão Preto</h1>
-  <p class="lede">Show, teatro, dança, oficinas e feiras de artesanato na cidade, mais os editais de cultura com inscrições abertas no Brasil.</p>
+  <p class="lede">Show, teatro, dança, oficinas e feiras de artesanato na cidade, mais editais, captação por lei de incentivo e festivais com inscrições abertas para artistas.</p>
   <div class="upd" id="upd">Carregando…</div>
   <div class="bar" id="chips" role="group" aria-label="Filtros"></div>
   <div class="bar"><input class="search" id="q" type="search" placeholder="Buscar por nome, local ou artista" aria-label="Buscar"></div>
@@ -188,7 +190,7 @@ footer{padding:64px max(5vw,16px) 36px;font-size:13px;color:#efe2e4;background:v
   <h2>Sugerir evento ou edital</h2>
   <p>Conhece algo que não está aqui? Envie pelo formulário. A sugestão passa por aprovação antes de aparecer na agenda.</p>
   <form id="f" novalidate>
-    <label>Tipo<select id="f-tipo"><option value="show">Show / música</option><option value="teatro">Teatro</option><option value="danca">Dança</option><option value="feira">Feira de artesanato</option><option value="oficina">Oficina</option><option value="outros">Outro evento</option><option value="edital">Edital</option><option value="captacao">Captação – Lei de incentivo</option></select></label>
+    <label>Tipo<select id="f-tipo"><option value="show">Show / música</option><option value="teatro">Teatro</option><option value="danca">Dança</option><option value="feira">Feira de artesanato</option><option value="oficina">Oficina</option><option value="outros">Outro evento</option><option value="edital">Edital</option><option value="captacao">Captação – Lei de incentivo</option><option value="festival">Inscrição para festival</option></select></label>
     <label>Nome<input id="f-titulo" required maxlength="140"></label>
     <label class="ev">Data de início<input id="f-inicio" type="date"></label>
     <label class="ev">Data de término (opcional)<input id="f-fim" type="date"></label>
@@ -226,7 +228,8 @@ footer{padding:64px max(5vw,16px) 36px;font-size:13px;color:#efe2e4;background:v
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 {
-const CATS={show:['Shows','--c-show'],teatro:['Teatro','--c-teatro'],danca:['Dança','--c-danca'],feira:['Feiras','--c-feira'],oficina:['Oficinas','--c-oficina'],outros:['Outros','--c-outros'],edital:['Editais','--c-edital'],captacao:['Captação – Lei de incentivo','--c-captacao']};
+const CATS={show:['Shows','--c-show'],teatro:['Teatro','--c-teatro'],danca:['Dança','--c-danca'],feira:['Feiras','--c-feira'],oficina:['Oficinas','--c-oficina'],outros:['Outros','--c-outros'],edital:['Editais','--c-edital'],captacao:['Captação – Lei de incentivo','--c-captacao'],festival:['Inscrição para Festival','--c-festival']};
+const GRUPOS=[['Eventos',['show','teatro','danca','feira','oficina','outros']],['Inscrição para artistas',['edital','captacao','festival']]];
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safe=u=>typeof u==='string'&&/^https:\/\//.test(u)?u:'';
@@ -239,14 +242,15 @@ let sb=null,base=[],extras=[],flyers={},hidden=new Set(),pendRows=[];
 let filt=new Set(Object.keys(CATS));
 let month=new Date();month=new Date(month.getFullYear(),month.getMonth(),1);
 
-const isEd=t=>t==='edital'||t==='captacao';
+const isEd=t=>t==='edital'||t==='captacao'||t==='festival';
 function span(it){return isEd(it.tipo)?(it.continuo?[null,null]:[it.prazo,it.prazo]):[it.inicio,it.fim||it.inicio]}
 function vis(){return items.filter(it=>CATS[it.tipo]&&filt.has(it.tipo)&&(span(it)[0]||it.continuo)&&(!q||[it.titulo,it.local,it.descricao,it.area].join(' ').toLowerCase().includes(q)))}
 function on(it,day){const[s,e]=span(it);return !!s&&s<=day&&day<=e}
 
 function chips(){
   const all=filt.size===Object.keys(CATS).length;
-  $('#chips').innerHTML=`<button class="chip todos" data-k="__all" aria-pressed="${all}" style="--k:#fffaf1"><i></i>Todos</button>`+Object.entries(CATS).map(([k,[n,c]])=>`<button class="chip" data-k="${k}" aria-pressed="${filt.has(k)&&!all}" style="--k:var(${c})"><i></i>${n}</button>`).join('');
+  const chip=k=>{const [n,c]=CATS[k];return `<button class="chip" data-k="${k}" aria-pressed="${filt.has(k)&&!all}" style="--k:var(${c})"><i></i>${n}</button>`};
+  $('#chips').innerHTML=`<div class="fgrp"><button class="chip todos" data-k="__all" aria-pressed="${all}" style="--k:#fffaf1"><i></i>Todos</button></div>`+GRUPOS.map(([g,ks],gi)=>{const only=!all&&filt.size===ks.length&&ks.every(k=>filt.has(k));return `<div class="fgrp" role="group" aria-label="${g}"><button class="flab" data-g="${gi}" aria-pressed="${only}">${g}</button><div class="fchips">${ks.map(chip).join('')}</div></div>`}).join('');
   $('#legend').innerHTML=Object.entries(CATS).map(([k,[n,c]])=>`<span style="--k:var(${c})"><i></i>${n}${isEd(k)?' (prazo)':''}</span>`).join('');
 }
 function cal(){
@@ -291,7 +295,7 @@ function list(){
     const ev=v.filter(it=>on(it,sel));
     h=ev.length?grp(sel,'',ev.sort((a,b)=>(a.hora||'').localeCompare(b.hora||''))):'';
   }else{
-    $('#lt').textContent=[...filt].every(isEd)?(filt.size===1&&filt.has('captacao')?'Captação – Lei de incentivo':'Editais abertos'):'Próximos eventos';
+    $('#lt').textContent=[...filt].every(isEd)?(filt.size===1?{edital:'Editais abertos',captacao:'Captação – Lei de incentivo',festival:'Inscrição para Festival'}[[...filt][0]]:'Inscrições abertas para artistas'):'Próximos eventos';
     const ev=v.filter(it=>!isEd(it.tipo)&&span(it)[1]>=TODAY);
     const now=ev.filter(it=>it.inicio<TODAY).sort((a,b)=>span(a)[1].localeCompare(span(b)[1]));
     if(now.length)h+=grp(TODAY,'Em cartaz',now);
@@ -302,6 +306,7 @@ function list(){
       return `<h2 class="sech">${title}</h2>${note?`<p class="secn">${note}</p>`:''}`+ed.map(it=>grp(it.prazo,'',[it])).join('')+(co.length?grp(TODAY,'Fluxo contínuo',co):'')};
     h+=sec('edital','Editais com inscrições abertas','');
     h+=sec('captacao','Captação – Lei de incentivo','Empresas que patrocinam projetos já aprovados em leis de incentivo (Lei Rouanet, ProAC ICMS e outras). Em geral é preciso ter o projeto aprovado e com prazo de captação vigente.');
+    h+=sec('festival','Inscrição para Festival','Festivais e mostras que estão selecionando espetáculos, shows, filmes ou obras para a programação.');
   }
   $('#list').innerHTML=h||`<p class="empty">${sel?'Nenhuma atividade neste dia com os filtros escolhidos. Clique em outro dia com bolinhas.':'Nada encontrado com esses filtros.'}</p>`;
 }
@@ -344,16 +349,17 @@ function confirmBox(b){if(b.dataset.c){return true}b.dataset.c='1';b.textContent
 function setMode(m){mode=m;document.querySelectorAll('.vb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===m));$('#calbox').hidden=m!=='cal';sel=m==='cal'?(sel||TODAY):null;if(m==='cal'){const d=pd(sel);month=new Date(d.getFullYear(),d.getMonth(),1)}try{localStorage.setItem('rp-mode',m)}catch(_){}render()}
 document.querySelector('.views').addEventListener('click',e=>{const b=e.target.closest('.vb');if(b)setMode(b.dataset.v)});
 
-$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.k;
+$('#chips').addEventListener('click',e=>{const gb=e.target.closest('.flab');if(gb){filt=new Set(GRUPOS[gb.dataset.g][1]);try{localStorage.setItem('rp-filt4',[...filt].join(','))}catch(_){}chips();render();return}
+  const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.k;
   if(k==='__all'){filt=new Set(Object.keys(CATS))}else if(filt.size===Object.keys(CATS).length){filt=new Set([k])}else if(filt.has(k)){filt.delete(k);if(!filt.size)filt=new Set(Object.keys(CATS))}else filt.add(k);
-  try{localStorage.setItem('rp-filt3',[...filt].join(','))}catch(_){}chips();render()});
+  try{localStorage.setItem('rp-filt4',[...filt].join(','))}catch(_){}chips();render()});
 $('#q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render()});
 $('#grid').addEventListener('click',e=>{const b=e.target.closest('.day[data-d]');if(!b)return;sel=b.dataset.d;render();if(matchMedia('(max-width:900px)').matches)$('#panel').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 $('#clear').addEventListener('click',()=>setMode('list'));
 $('#prev').addEventListener('click',()=>{month=new Date(month.getFullYear(),month.getMonth()-1,1);cal()});
 $('#next').addEventListener('click',()=>{month=new Date(month.getFullYear(),month.getMonth()+1,1);cal()});
 $('#list').addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o)openM(o.dataset.open)});
-try{const s=localStorage.getItem('rp-filt3');if(s){const f=s.split(',').filter(k=>CATS[k]);if(f.length)filt=new Set(f)}}catch(_){}
+try{const s=localStorage.getItem('rp-filt4');if(s){const f=s.split(',').filter(k=>CATS[k]);if(f.length)filt=new Set(f)}}catch(_){}
 chips();let m0='cal';try{m0=localStorage.getItem('rp-mode')||'cal'}catch(_){}setMode(m0==='list'?'list':'cal');
 
 // bandeirinhas
@@ -372,7 +378,7 @@ $('#f').addEventListener('submit',async e=>{
   const it={tipo:t,titulo:g('f-titulo'),preco:g('f-preco'),link:g('f-link'),descricao:g('f-desc'),contato:g('f-contato'),enviadoEm:new Date().toISOString()};
   if(isEd(t)){it.prazo=g('f-prazo');it.abrangencia=g('f-abr');if(t==='captacao'&&!it.prazo)it.continuo=true}else{it.inicio=g('f-inicio');it.fim=g('f-fim');it.hora=g('f-hora');it.local=g('f-local')}
   if(!it.titulo)return msg('Dê um nome ao evento ou edital.');
-  if(t==='edital'?!it.prazo:(!isEd(t)&&!it.inicio))return msg(t==='edital'?'Informe até quando vão as inscrições.':'Informe a data de início.');
+  if(isEd(t)&&t!=='captacao'?!it.prazo:(!isEd(t)&&!it.inicio))return msg(isEd(t)?'Informe até quando vão as inscrições.':'Informe a data de início.');
   if(it.link&&!safe(it.link))return msg('O link precisa começar com https://');
   if(!sb)return msg('O envio de sugestões ainda está sendo configurado. Tente de novo em breve.');
   msg('Enviando…');
