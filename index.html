@@ -40,6 +40,9 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--ipe);outline-offset
 .varal{display:block;width:100%;height:58px;margin:0 0 14px}
 .folha{position:absolute;right:-30px;bottom:-60px;transform:rotate(-24deg);width:clamp(170px,26vw,330px);opacity:.9;pointer-events:none}
 .top .wrap{position:relative}
+.divulgue{position:absolute;top:4px;right:0;z-index:2;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;background:var(--mostarda);color:#2a1a00;font-weight:800;text-decoration:none;box-shadow:0 3px 0 #2a1a0033;transition:transform .15s}.divulgue:hover{transform:translateY(-2px)}
+@media(max-width:600px){.divulgue{position:static;display:flex;width:max-content;margin:0 0 10px auto;min-height:40px;padding:0 16px;font-size:14px}}
+html{scroll-behavior:smooth}#sugerir{scroll-margin-top:12px}
 .top h1{font-size:clamp(40px,7vw,76px);line-height:.95;max-width:12ch}
 .top h1 small{display:block;font-family:'Caveat Brush',cursive;font-size:clamp(24px,3vw,34px);color:var(--mostarda);line-height:1;margin-bottom:4px;transform:rotate(-2deg);transform-origin:left}
 .lede{margin:14px 0 0;max-width:56ch;color:#efe2e4}.upd{font-size:14px;color:#d8c3c7;margin-top:6px}
@@ -74,6 +77,7 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--ipe);outline-offset
     <ellipse cx="86" cy="146" rx="4" ry="7" fill="#572932"/><ellipse cx="114" cy="146" rx="4" ry="7" fill="#572932"/>
   </svg>
   <div class="wrap">
+  <a class="divulgue" href="#sugerir">Divulgue seu evento</a>
   <h1 class="sign"><small>agenda cultural de</small>Ribeirão Preto</h1>
   <p class="lede">Show, teatro, dança, oficinas e feiras de artesanato na cidade, mais editais, captação por lei de incentivo e festivais com inscrições abertas para artistas.</p>
   <div class="upd" id="upd">Carregando…</div>
