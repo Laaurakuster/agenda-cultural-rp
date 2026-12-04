@@ -98,6 +98,13 @@ create policy "organizacao gerencia flyers (arquivos)" on storage.objects
   using (bucket_id = 'flyers' and public.is_admin())
   with check (bucket_id = 'flyers' and public.is_admin());
 
--- 7) TROQUE pelo SEU e-mail (o mesmo que você vai usar para entrar no site)
+-- 7) Libera as tabelas para o site (as regras acima continuam valendo)
+grant usage on schema public to anon, authenticated;
+grant insert on public.sugestoes to anon, authenticated;
+grant select, delete on public.sugestoes to authenticated;
+grant select on public.eventos_extra, public.flyers, public.ocultos to anon, authenticated;
+grant insert, update, delete on public.eventos_extra, public.flyers, public.ocultos to authenticated;
+
+-- 8) TROQUE pelo SEU e-mail (o mesmo que você vai usar para entrar no site)
 insert into public.admins (email) values ('SEU_EMAIL_AQUI@exemplo.com')
 on conflict do nothing;
