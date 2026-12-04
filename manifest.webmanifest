@@ -1,0 +1,16 @@
+{
+  "name": "Agenda Cultural de Ribeirão Preto",
+  "short_name": "Agenda RP",
+  "description": "Shows, teatro, dança, oficinas e feiras em Ribeirão Preto, mais editais de cultura abertos no Brasil.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fffaf1",
+  "theme_color": "#572932",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
