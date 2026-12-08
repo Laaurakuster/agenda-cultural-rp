@@ -21,7 +21,7 @@
    PICTURE: a large month calendar with dots per day; the clicked day's list opens below
    COLOUR and TYPE: wine #572932 dominant, olivine #666B54 support, mostarda and rosa accents; Bowlby One painted-sign titles, Caveat Brush notes, Archivo body
    LAYOUT: wine header with filters, full-width calendar, day list under it, list view toggle, form below */
-:root{color-scheme:light dark;--bg:light-dark(#fffaf1,#151213);--ink:light-dark(#21161a,#f1ecec);--mute:light-dark(#66605a,#b5aeab);--line:light-dark(#e5e3dc,#3a3233);--card:light-dark(#f6f6f1,#1f1a1b);--terra:#572932;--oliva:#666B54;--mostarda:#e2a52b;--rosa:#e5788e;--paper:light-dark(#fffaf1,#151213);--ipe:light-dark(#666B54,#c3c8ab);--c-show:light-dark(#c93f62,#f08aa0);--c-teatro:light-dark(#7a3f86,#cfa3dc);--c-danca:light-dark(#d0582a,#f2a173);--c-feira:light-dark(#c98a10,#e9bd5c);--c-oficina:light-dark(#1d7f76,#6fd0c4);--c-captacao:light-dark(#3f3a8f,#aaa5ee);--c-festival:light-dark(#4f7a28,#a9d07a);--c-outros:light-dark(#666B54,#b9bf9c);--c-edital:light-dark(#2d5c8c,#94b6cc)}
+:root{color-scheme:light dark;--bg:light-dark(#fffaf1,#151213);--ink:light-dark(#21161a,#f1ecec);--mute:light-dark(#66605a,#b5aeab);--line:light-dark(#e5e3dc,#3a3233);--card:light-dark(#f6f6f1,#1f1a1b);--terra:#572932;--oliva:#666B54;--mostarda:#e2a52b;--rosa:#e5788e;--paper:light-dark(#fffaf1,#151213);--ipe:light-dark(#666B54,#c3c8ab);--c-show:light-dark(#c93f62,#f08aa0);--c-teatro:light-dark(#7a3f86,#cfa3dc);--c-danca:light-dark(#d0582a,#f2a173);--c-feira:light-dark(#c98a10,#e9bd5c);--c-oficina:light-dark(#1d7f76,#6fd0c4);--c-captacao:light-dark(#3f3a8f,#aaa5ee);--c-festival:light-dark(#4f7a28,#a9d07a);--c-internacional:light-dark(#b03a8c,#ee9ad3);--c-outros:light-dark(#666B54,#b9bf9c);--c-edital:light-dark(#2d5c8c,#94b6cc)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
@@ -194,7 +194,7 @@ footer{padding:64px max(5vw,16px) 36px;font-size:13px;color:#efe2e4;background:v
   <h2>Sugerir evento ou edital</h2>
   <p>Conhece algo que não está aqui? Envie pelo formulário. A sugestão passa por aprovação antes de aparecer na agenda.</p>
   <form id="f" novalidate>
-    <label>Tipo<select id="f-tipo"><option value="show">Show / música</option><option value="teatro">Teatro</option><option value="danca">Dança</option><option value="feira">Feira de artesanato</option><option value="oficina">Oficina</option><option value="outros">Outro evento</option><option value="edital">Edital</option><option value="captacao">Captação – Lei de incentivo</option><option value="festival">Inscrição para festival</option></select></label>
+    <label>Tipo<select id="f-tipo"><option value="show">Show / música</option><option value="teatro">Teatro</option><option value="danca">Dança</option><option value="feira">Feira de artesanato</option><option value="oficina">Oficina</option><option value="outros">Outro evento</option><option value="edital">Edital</option><option value="captacao">Captação – Lei de incentivo</option><option value="festival">Inscrição para festival</option><option value="internacional">Oportunidade internacional</option></select></label>
     <label>Nome<input id="f-titulo" required maxlength="140"></label>
     <label class="ev">Data de início<input id="f-inicio" type="date"></label>
     <label class="ev">Data de término (opcional)<input id="f-fim" type="date"></label>
@@ -232,8 +232,8 @@ footer{padding:64px max(5vw,16px) 36px;font-size:13px;color:#efe2e4;background:v
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 {
-const CATS={show:['Shows','--c-show'],teatro:['Teatro','--c-teatro'],danca:['Dança','--c-danca'],feira:['Feiras','--c-feira'],oficina:['Oficinas','--c-oficina'],outros:['Outros','--c-outros'],edital:['Editais','--c-edital'],captacao:['Captação – Lei de incentivo','--c-captacao'],festival:['Inscrição para Festival','--c-festival']};
-const GRUPOS=[['Eventos',['show','teatro','danca','feira','oficina','outros']],['Inscrição para artistas',['edital','captacao','festival']]];
+const CATS={show:['Shows','--c-show'],teatro:['Teatro','--c-teatro'],danca:['Dança','--c-danca'],feira:['Feiras','--c-feira'],oficina:['Oficinas','--c-oficina'],outros:['Outros','--c-outros'],edital:['Editais','--c-edital'],captacao:['Captação – Lei de incentivo','--c-captacao'],festival:['Inscrição para Festival','--c-festival'],internacional:['Internacionais','--c-internacional']};
+const GRUPOS=[['Eventos',['show','teatro','danca','feira','oficina','outros']],['Inscrição para artistas',['edital','captacao','festival','internacional']]];
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safe=u=>typeof u==='string'&&/^https:\/\//.test(u)?u:'';
@@ -246,7 +246,7 @@ let sb=null,base=[],extras=[],flyers={},hidden=new Set(),pendRows=[];
 let filt=new Set(Object.keys(CATS));
 let month=new Date();month=new Date(month.getFullYear(),month.getMonth(),1);
 
-const isEd=t=>t==='edital'||t==='captacao'||t==='festival';
+const isEd=t=>t==='edital'||t==='captacao'||t==='festival'||t==='internacional';
 function span(it){return isEd(it.tipo)?(it.continuo?[null,null]:[it.prazo,it.prazo]):[it.inicio,it.fim||it.inicio]}
 function vis(){return items.filter(it=>CATS[it.tipo]&&filt.has(it.tipo)&&(span(it)[0]||it.continuo)&&(!q||[it.titulo,it.local,it.descricao,it.area].join(' ').toLowerCase().includes(q)))}
 function on(it,day){const[s,e]=span(it);return !!s&&s<=day&&day<=e}
@@ -299,7 +299,7 @@ function list(){
     const ev=v.filter(it=>on(it,sel));
     h=ev.length?grp(sel,'',ev.sort((a,b)=>(a.hora||'').localeCompare(b.hora||''))):'';
   }else{
-    $('#lt').textContent=[...filt].every(isEd)?(filt.size===1?{edital:'Editais abertos',captacao:'Captação – Lei de incentivo',festival:'Inscrição para Festival'}[[...filt][0]]:'Inscrições abertas para artistas'):'Próximos eventos';
+    $('#lt').textContent=[...filt].every(isEd)?(filt.size===1?{edital:'Editais abertos',captacao:'Captação – Lei de incentivo',festival:'Inscrição para Festival',internacional:'Oportunidades internacionais'}[[...filt][0]]:'Inscrições abertas para artistas'):'Próximos eventos';
     const ev=v.filter(it=>!isEd(it.tipo)&&span(it)[1]>=TODAY);
     const now=ev.filter(it=>it.inicio<TODAY).sort((a,b)=>span(a)[1].localeCompare(span(b)[1]));
     if(now.length)h+=grp(TODAY,'Em cartaz',now);
@@ -311,6 +311,7 @@ function list(){
     h+=sec('edital','Editais com inscrições abertas','');
     h+=sec('captacao','Captação – Lei de incentivo','Empresas que patrocinam projetos já aprovados em leis de incentivo (Lei Rouanet, ProAC ICMS e outras). Em geral é preciso ter o projeto aprovado e com prazo de captação vigente.');
     h+=sec('festival','Inscrição para Festival','Festivais e mostras que estão selecionando espetáculos, shows, filmes ou obras para a programação.');
+    h+=sec('internacional','Internacionais','Festivais, residências, bolsas e editais fora do Brasil que aceitam artistas brasileiros.');
   }
   $('#list').innerHTML=h||`<p class="empty">${sel?'Nenhuma atividade neste dia com os filtros escolhidos. Clique em outro dia com bolinhas.':'Nada encontrado com esses filtros.'}</p>`;
 }
