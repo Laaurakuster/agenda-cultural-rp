@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Agenda Cultural RP</title>
+<title>Sua agendinha cultural</title>
 <meta name="description" content="Shows, teatro, dança, oficinas e feiras em Ribeirão Preto, mais editais de cultura abertos no Brasil.">
 <meta name="theme-color" content="#572932">
 <link rel="manifest" href="manifest.webmanifest">
@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Agenda RP">
+<meta name="apple-mobile-web-app-title" content="Agendinha">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Bowlby+One&family=Caveat+Brush&display=swap" rel="stylesheet">
 <style>
@@ -43,7 +43,7 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--ipe);outline-offset
 .divulgue{position:absolute;top:4px;right:0;z-index:2;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;background:var(--mostarda);color:#2a1a00;font-weight:800;text-decoration:none;box-shadow:0 3px 0 #2a1a0033;transition:transform .15s}.divulgue:hover{transform:translateY(-2px)}
 @media(max-width:600px){.divulgue{position:static;display:flex;width:max-content;margin:0 0 10px auto;min-height:40px;padding:0 16px;font-size:14px}}
 html{scroll-behavior:smooth}#sugerir{scroll-margin-top:12px}
-.top h1{font-size:clamp(40px,7vw,76px);line-height:.95;max-width:12ch}
+.top h1{font-size:clamp(40px,7vw,76px);line-height:.95;max-width:13ch}
 .top h1 small{display:block;font-family:'Caveat Brush',cursive;font-size:clamp(24px,3vw,34px);color:var(--mostarda);line-height:1;margin-bottom:4px;transform:rotate(-2deg);transform-origin:left}
 .lede{margin:14px 0 0;max-width:56ch;color:#efe2e4}.upd{font-size:14px;color:#d8c3c7;margin-top:6px}
 .bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center;max-width:860px}
@@ -56,6 +56,9 @@ html{scroll-behavior:smooth}#sugerir{scroll-margin-top:12px}
 .chip[aria-pressed=true]{background:var(--k);border-color:var(--k);color:#fff}.chip[aria-pressed=true] i{background:#ffffff33;box-shadow:inset 0 0 0 2px #fff}
 .chip.todos[aria-pressed=true]{color:#572932}.chip.todos[aria-pressed=true] i{box-shadow:inset 0 0 0 2px #572932}
 .chip[data-k=feira][aria-pressed=true]{color:#2a1a00}.chip[data-k=feira][aria-pressed=true] i{box-shadow:inset 0 0 0 2px #2a1a00}
+.vrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}.vlab{font-size:14px;font-weight:700;color:#efe2e4;margin-right:2px}
+.vchip{min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid #ffffff59;background:transparent;color:#fff;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px;transition:transform .15s}.vchip:hover{transform:translateY(-2px)}
+.vchip span{font-size:12px;opacity:.8}.vchip[aria-pressed=true]{background:var(--mostarda);border-color:var(--mostarda);color:#2a1a00}
 .search{flex:1 1 260px;min-height:46px;border-radius:99px;border:0;padding:0 20px;background:#fffaf1;color:#21161a}
 @media(max-width:600px){.folha{opacity:.35}}
 </style>
@@ -78,8 +81,8 @@ html{scroll-behavior:smooth}#sugerir{scroll-margin-top:12px}
   </svg>
   <div class="wrap">
   <a class="divulgue" href="#sugerir">Divulgue seu evento</a>
-  <h1 class="sign"><small>agenda cultural de</small>Ribeirão Preto</h1>
-  <p class="lede">Show, teatro, dança, oficinas e feiras de artesanato na cidade, mais editais, captação por lei de incentivo e festivais com inscrições abertas para artistas.</p>
+  <h1 class="sign">Sua agendinha cultural</h1>
+  <p class="lede">Show, teatro, dança, oficinas e feiras de artesanato em Ribeirão Preto, mais editais, captação por lei de incentivo e festivais com inscrições abertas para artistas.</p>
   <div class="upd" id="upd">Carregando…</div>
   <div class="bar" id="chips" role="group" aria-label="Filtros"></div>
   <div class="bar"><input class="search" id="q" type="search" placeholder="Buscar por nome, local ou artista" aria-label="Buscar"></div>
@@ -201,6 +204,7 @@ footer{padding:64px max(5vw,16px) 36px;font-size:13px;color:#efe2e4;background:v
     <label class="ev">Horário<input id="f-hora" placeholder="20h" maxlength="40"></label>
     <label class="ev">Local<input id="f-local" maxlength="140"></label>
     <label class="ed" hidden>Inscrições até (em captação, deixe em branco se for fluxo contínuo)<input id="f-prazo" type="date"></label>
+    <label class="ed" hidden>Área<select id="f-vert"><option value="teatro">Teatro</option><option value="danca">Dança</option><option value="musica">Música</option><option value="audiovisual">Audiovisual</option><option value="artes-visuais">Artes plásticas e visuais</option><option value="literatura">Literatura</option><option value="acao-formativa">Ação formativa</option><option value="intercambio">Intercâmbio</option><option value="variado" selected>Variado (mais de uma área)</option></select></label>
     <label class="ed" hidden>Abrangência<input id="f-abr" placeholder="Nacional, SP, municipal…" maxlength="80"></label>
     <label>Preço / valor<input id="f-preco" placeholder="Gratuito, R$ 40, até R$ 50 mil…" maxlength="80"></label>
     <label>Link oficial<input id="f-link" type="url" placeholder="https://"></label>
@@ -221,7 +225,7 @@ footer{padding:64px max(5vw,16px) 36px;font-size:13px;color:#efe2e4;background:v
   <div class="hd"><span class="tag" id="m-tag"></span><h3 id="m-t"></h3></div>
   <div class="bd"><dl class="facts" id="m-facts"></dl><img class="fly" id="m-fly" alt="" hidden><p id="m-desc"></p><div id="m-link"></div><div class="admf" id="m-adm" hidden></div></div>
 </div></div>
-<div class="inst" id="inst" hidden><div><b>Instale a Agenda no seu celular</b><span id="inst-t">Ela fica na tela inicial, como um app.</span></div><button id="inst-b" hidden>Instalar</button><button id="inst-x" aria-label="Fechar aviso">×</button></div>
+<div class="inst" id="inst" hidden><div><b>Instale a Agendinha no seu celular</b><span id="inst-t">Ela fica na tela inicial, como um app.</span></div><button id="inst-b" hidden>Instalar</button><button id="inst-x" aria-label="Fechar aviso">×</button></div>
 <footer><div class="fitas" aria-hidden="true"><i style="--k:var(--mostarda)"></i><i style="--k:var(--rosa)"></i><i style="--k:#9aa07f"></i><i style="--k:#fff"></i><i style="--k:#6f9fd0"></i><i style="--k:var(--mostarda)"></i></div>Agenda montada a partir de fontes públicas (prefeitura, teatros, imprensa local, Funarte, Prosas e outras) e atualizada às segundas e quartas.
   <div class="org"><button id="org-b" class="orgb">Área da organização</button>
     <form id="org-f" hidden><label>Seu e-mail<input type="email" id="org-e" required autocomplete="email"></label><button type="submit">Receber link de acesso</button><span id="org-m" role="status"></span></form>
@@ -233,7 +237,9 @@ footer{padding:64px max(5vw,16px) 36px;font-size:13px;color:#efe2e4;background:v
 <script>
 {
 const CATS={show:['Shows','--c-show'],teatro:['Teatro','--c-teatro'],danca:['Dança','--c-danca'],feira:['Feiras','--c-feira'],oficina:['Oficinas','--c-oficina'],outros:['Outros','--c-outros'],edital:['Editais','--c-edital'],captacao:['Captação – Lei de incentivo','--c-captacao'],festival:['Inscrição para Festival','--c-festival'],internacional:['Internacionais','--c-internacional']};
-const GRUPOS=[['Eventos',['show','teatro','danca','feira','oficina','outros']],['Inscrição para artistas',['edital','captacao','festival','internacional']]];
+const GRUPOS=[['Eventos Ribeirão Preto',['show','teatro','danca','feira','oficina','outros']],['Inscrição para artistas',['edital','captacao','festival','internacional']]];
+const VERT={teatro:'Teatro',danca:'Dança',musica:'Música',audiovisual:'Audiovisual','artes-visuais':'Artes plásticas e visuais',literatura:'Literatura','acao-formativa':'Ação formativa',intercambio:'Intercâmbio',variado:'Variado'};
+const vOf=it=>VERT[it.vertente]?it.vertente:'variado';
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safe=u=>typeof u==='string'&&/^https:\/\//.test(u)?u:'';
@@ -243,19 +249,27 @@ const TODAY=ymd(new Date());
 const fmt=(s,o)=>{const d=pd(s);return d?d.toLocaleDateString('pt-BR',o):''};
 let mode='cal',items=[],sel=null,q='',canAdmin=false;
 let sb=null,base=[],extras=[],flyers={},hidden=new Set(),pendRows=[];
-let filt=new Set(Object.keys(CATS));
+let filt=new Set(Object.keys(CATS)),vert='all';
 let month=new Date();month=new Date(month.getFullYear(),month.getMonth(),1);
 
 const isEd=t=>t==='edital'||t==='captacao'||t==='festival'||t==='internacional';
 function span(it){return isEd(it.tipo)?(it.continuo?[null,null]:[it.prazo,it.prazo]):[it.inicio,it.fim||it.inicio]}
-function vis(){return items.filter(it=>CATS[it.tipo]&&filt.has(it.tipo)&&(span(it)[0]||it.continuo)&&(!q||[it.titulo,it.local,it.descricao,it.area].join(' ').toLowerCase().includes(q)))}
+function vis(){return items.filter(it=>CATS[it.tipo]&&filt.has(it.tipo)&&(!isEd(it.tipo)||vert==='all'||vOf(it)===vert)&&(span(it)[0]||it.continuo)&&(!q||[it.titulo,it.local,it.descricao,it.area].join(' ').toLowerCase().includes(q)))}
 function on(it,day){const[s,e]=span(it);return !!s&&s<=day&&day<=e}
 
 function chips(){
   const all=filt.size===Object.keys(CATS).length;
   const chip=k=>{const [n,c]=CATS[k];return `<button class="chip" data-k="${k}" aria-pressed="${filt.has(k)&&!all}" style="--k:var(${c})"><i></i>${n}</button>`};
-  $('#chips').innerHTML=`<div class="fgrp"><button class="chip todos" data-k="__all" aria-pressed="${all}" style="--k:#fffaf1"><i></i>Todos</button></div>`+GRUPOS.map(([g,ks],gi)=>{const only=!all&&filt.size===ks.length&&ks.every(k=>filt.has(k));return `<div class="fgrp" role="group" aria-label="${g}"><button class="flab" data-g="${gi}" aria-pressed="${only}">${g}</button><div class="fchips">${ks.map(chip).join('')}</div></div>`}).join('');
+  $('#chips').innerHTML=`<div class="fgrp"><button class="chip todos" data-k="__all" aria-pressed="${all}" style="--k:#fffaf1"><i></i>Todos</button></div>`+GRUPOS.map(([g,ks],gi)=>{const only=!all&&filt.size===ks.length&&ks.every(k=>filt.has(k));return `<div class="fgrp" role="group" aria-label="${g}"><button class="flab" data-g="${gi}" aria-pressed="${only}">${g}</button><div class="fchips">${ks.map(chip).join('')}</div>${gi===1?vchips():''}</div>`}).join('');
   $('#legend').innerHTML=Object.entries(CATS).map(([k,[n,c]])=>`<span style="--k:var(${c})"><i></i>${n}${isEd(k)?' (prazo)':''}</span>`).join('');
+}
+function vchips(){
+  const eds=items.filter(it=>isEd(it.tipo)&&filt.has(it.tipo));
+  if(![...filt].some(isEd)||!eds.length)return '';
+  const n={};eds.forEach(it=>{const k=vOf(it);n[k]=(n[k]||0)+1});
+  if(vert!=='all'&&!n[vert])n[vert]=0;
+  const b=(k,l,c)=>`<button class="vchip" data-v="${k}" aria-pressed="${vert===k}">${l}${c!=null?` <span>${c}</span>`:''}</button>`;
+  return `<div class="vrow" role="group" aria-label="Área das inscrições"><span class="vlab">Área:</span>${b('all','Todas')}${Object.keys(VERT).filter(k=>k in n).map(k=>b(k,VERT[k],n[k])).join('')}</div>`;
 }
 function cal(){
   $('#mlabel').textContent=month.toLocaleDateString('pt-BR',{month:'long',year:'numeric'}).replace(/^./,c=>c.toUpperCase());
@@ -324,7 +338,7 @@ function modal(){
   const t=$('#m-tag');t.textContent=it.area||n;t.style.setProperty('--k',`var(${c})`);
   $('#m-t').textContent=it.titulo||'';
   const f=[];
-  if(isEd(it.tipo)){f.push(['Inscrições',it.continuo?'Contínuas (sem prazo fixo)':'até '+fmt(it.prazo,{day:'numeric',month:'long',year:'numeric'})]);if(it.leis)f.push(['Leis aceitas',it.leis]);if(it.abrangencia)f.push(['Abrangência',it.abrangencia])}
+  if(isEd(it.tipo)){f.push(['Área',VERT[vOf(it)]]);f.push(['Inscrições',it.continuo?'Contínuas (sem prazo fixo)':'até '+fmt(it.prazo,{day:'numeric',month:'long',year:'numeric'})]);if(it.leis)f.push(['Leis aceitas',it.leis]);if(it.abrangencia)f.push(['Abrangência',it.abrangencia])}
   else{f.push(['Quando',it.fim&&it.fim!==it.inicio?fmt(it.inicio,{day:'numeric',month:'long'})+' a '+fmt(it.fim,{day:'numeric',month:'long'}):fmt(it.inicio,{weekday:'long',day:'numeric',month:'long'})]);if(it.hora)f.push(['Horário',it.hora]);if(it.local)f.push(['Onde',it.local])}
   if(it.preco)f.push([isEd(it.tipo)?'Valor':'Entrada',it.preco]);
   $('#m-facts').innerHTML=f.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');
@@ -354,7 +368,8 @@ function confirmBox(b){if(b.dataset.c){return true}b.dataset.c='1';b.textContent
 function setMode(m){mode=m;document.querySelectorAll('.vb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===m));$('#calbox').hidden=m!=='cal';sel=m==='cal'?(sel||TODAY):null;if(m==='cal'){const d=pd(sel);month=new Date(d.getFullYear(),d.getMonth(),1)}try{localStorage.setItem('rp-mode',m)}catch(_){}render()}
 document.querySelector('.views').addEventListener('click',e=>{const b=e.target.closest('.vb');if(b)setMode(b.dataset.v)});
 
-$('#chips').addEventListener('click',e=>{const gb=e.target.closest('.flab');if(gb){filt=new Set(GRUPOS[gb.dataset.g][1]);try{localStorage.setItem('rp-filt4',[...filt].join(','))}catch(_){}chips();render();return}
+$('#chips').addEventListener('click',e=>{const vb=e.target.closest('.vchip');if(vb){vert=vb.dataset.v;try{localStorage.setItem('rp-vert',vert)}catch(_){}chips();render();return}
+  const gb=e.target.closest('.flab');if(gb){filt=new Set(GRUPOS[gb.dataset.g][1]);try{localStorage.setItem('rp-filt4',[...filt].join(','))}catch(_){}chips();render();return}
   const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.k;
   if(k==='__all'){filt=new Set(Object.keys(CATS))}else if(filt.size===Object.keys(CATS).length){filt=new Set([k])}else if(filt.has(k)){filt.delete(k);if(!filt.size)filt=new Set(Object.keys(CATS))}else filt.add(k);
   try{localStorage.setItem('rp-filt4',[...filt].join(','))}catch(_){}chips();render()});
@@ -364,6 +379,7 @@ $('#clear').addEventListener('click',()=>setMode('list'));
 $('#prev').addEventListener('click',()=>{month=new Date(month.getFullYear(),month.getMonth()-1,1);cal()});
 $('#next').addEventListener('click',()=>{month=new Date(month.getFullYear(),month.getMonth()+1,1);cal()});
 $('#list').addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o)openM(o.dataset.open)});
+try{const v=localStorage.getItem('rp-vert');if(v&&(v==='all'||VERT[v]))vert=v}catch(_){}
 try{const s=localStorage.getItem('rp-filt4');if(s){const f=s.split(',').filter(k=>CATS[k]);if(f.length)filt=new Set(f)}}catch(_){}
 chips();let m0='cal';try{m0=localStorage.getItem('rp-mode')||'cal'}catch(_){}setMode(m0==='list'?'list':'cal');
 
@@ -381,7 +397,7 @@ $('#f').addEventListener('submit',async e=>{
   e.preventDefault();
   const g=id=>$('#'+id).value.trim(),t=tipoSel.value;
   const it={tipo:t,titulo:g('f-titulo'),preco:g('f-preco'),link:g('f-link'),descricao:g('f-desc'),contato:g('f-contato'),enviadoEm:new Date().toISOString()};
-  if(isEd(t)){it.prazo=g('f-prazo');it.abrangencia=g('f-abr');if(t==='captacao'&&!it.prazo)it.continuo=true}else{it.inicio=g('f-inicio');it.fim=g('f-fim');it.hora=g('f-hora');it.local=g('f-local')}
+  if(isEd(t)){it.prazo=g('f-prazo');it.abrangencia=g('f-abr');it.vertente=$('#f-vert').value;if(t==='captacao'&&!it.prazo)it.continuo=true}else{it.inicio=g('f-inicio');it.fim=g('f-fim');it.hora=g('f-hora');it.local=g('f-local')}
   if(!it.titulo)return msg('Dê um nome ao evento ou edital.');
   if(isEd(t)&&t!=='captacao'?!it.prazo:(!isEd(t)&&!it.inicio))return msg(isEd(t)?'Informe até quando vão as inscrições.':'Informe a data de início.');
   if(it.link&&!safe(it.link))return msg('O link precisa começar com https://');
@@ -412,7 +428,7 @@ $('#pend').addEventListener('click',async e=>{const b=e.target.closest('[data-a]
 function merge(){
   const ex=extras.map(x=>({...(x.dados||{}),id:'x-'+x.id,_extra:x.id}));
   items=[...base,...ex].filter(it=>!hidden.has(it.id)).map(it=>flyers[it.id]?{...it,flyer:flyers[it.id]}:it);
-  render();if(openId)modal();
+  chips();render();if(openId)modal();
 }
 async function loadBase(){
   try{const r=await fetch('data/events.json',{cache:'no-cache'});if(!r.ok)throw 0;const j=await r.json();base=Array.isArray(j.items)?j.items:[];

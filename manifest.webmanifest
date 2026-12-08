@@ -1,6 +1,6 @@
 {
-  "name": "Agenda Cultural de Ribeirão Preto",
-  "short_name": "Agenda RP",
+  "name": "Sua agendinha cultural",
+  "short_name": "Agendinha",
   "description": "Shows, teatro, dança, oficinas e feiras em Ribeirão Preto, mais editais de cultura abertos no Brasil.",
   "lang": "pt-BR",
   "start_url": "./",
