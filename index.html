@@ -57,7 +57,7 @@ html{scroll-behavior:smooth}#sugerir{scroll-margin-top:12px}
 .chip.todos[aria-pressed=true]{color:#572932}.chip.todos[aria-pressed=true] i{box-shadow:inset 0 0 0 2px #572932}
 .chip[data-k=feira][aria-pressed=true]{color:#2a1a00}.chip[data-k=feira][aria-pressed=true] i{box-shadow:inset 0 0 0 2px #2a1a00}
 .vrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}.vlab{font-size:14px;font-weight:700;color:#efe2e4;margin-right:2px}
-.vchip{min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid #ffffff59;background:transparent;color:#fff;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px;transition:transform .15s}.vchip:hover{transform:translateY(-2px)}
+.vchip{min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid #eadfc8;background:#eadfc8;color:#566038;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px;transition:transform .15s}.vchip:hover{transform:translateY(-2px)}
 .vchip span{font-size:12px;opacity:.8}.vchip[aria-pressed=true]{background:var(--mostarda);border-color:var(--mostarda);color:#2a1a00}
 .search{flex:1 1 260px;min-height:46px;border-radius:99px;border:0;padding:0 20px;background:#fffaf1;color:#21161a}
 @media(max-width:900px){.ftop{display:none}}@media(max-width:1100px){.fhome{width:210px;bottom:18px}.home{padding-bottom:230px!important}}@media(max-width:600px){.fhome{width:170px;right:12px}.home{padding-bottom:200px!important}}
@@ -72,7 +72,7 @@ html{scroll-behavior:smooth}#sugerir{scroll-margin-top:12px}
       <a class="hbtn alt" href="#/eventos"><b>Eventos culturais</b><span>Shows, teatro, dança, oficinas e feiras em Ribeirão Preto</span></a>
     </div>
     <p class="hupd" id="hupd"></p>
-    <a class="hsug" href="#sugerir">Tem um evento ou uma oportunidade para divulgar? Envie aqui</a>
+    <div class="hsug"><p>Tem um evento ou uma oportunidade para divulgar?</p><a class="divulgue hdiv" href="#sugerir">Divulgue seu evento</a></div>
   </div>
 </section>
 <style>
@@ -92,7 +92,7 @@ body:not([data-page=home]) #home{display:none}
 .hbtn.alt{background:#f3e6d8}
 .hbtn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 #2a1a00}
 .hupd{margin:0;font-size:14px;color:#fff}
-.hsug{color:#fff;font-weight:700}
+.hsug{display:grid;gap:10px;justify-items:start}.hsug p{margin:0;color:#fff;font-weight:700}.divulgue.hdiv{position:static;display:inline-flex;margin:0}
 .brand{display:inline-block;color:#f3e6d8;font-weight:700;text-decoration:none;margin-bottom:6px;min-height:32px}.brand:hover{text-decoration:underline}
 .swap{display:inline-block;margin:4px 0 6px;color:var(--mostarda);font-weight:700}
 </style>
