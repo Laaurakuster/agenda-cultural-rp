@@ -62,6 +62,41 @@ html{scroll-behavior:smooth}#sugerir{scroll-margin-top:12px}
 .search{flex:1 1 260px;min-height:46px;border-radius:99px;border:0;padding:0 20px;background:#fffaf1;color:#21161a}
 @media(max-width:600px){.folha{opacity:.35}}
 </style>
+<section class="home" id="home">
+  <svg class="varal" viewBox="0 0 1200 58" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q300 30 600 10 T1200 8" fill="none" stroke="#f3e6d8" stroke-width="2"/><g id="flags2"></g></svg>
+  <div class="wrap homein">
+    <p class="hkick">agenda cultural &amp; oportunidades para artistas</p>
+    <h1 class="sign">Sua agendinha cultural</h1>
+    <p class="hlede">Tudo num lugar só: <b>editais com inscrições abertas em todo o Brasil e no exterior</b>, captação por leis de incentivo e chamadas de festivais para artistas, além da <b>programação cultural de Ribeirão Preto</b>: shows, teatro, dança, oficinas e feiras.</p>
+    <div class="hbtns">
+      <a class="hbtn" href="#/editais"><b>Editais abertos</b><span>Editais, leis de incentivo, festivais e oportunidades internacionais</span></a>
+      <a class="hbtn alt" href="#/eventos"><b>Eventos culturais</b><span>Shows, teatro, dança, oficinas e feiras em Ribeirão Preto</span></a>
+    </div>
+    <p class="hupd" id="hupd"></p>
+    <a class="hsug" href="#sugerir">Tem um evento ou uma oportunidade para divulgar? Envie aqui</a>
+  </div>
+</section>
+<style>
+body[data-page=home] .top,body[data-page=home] main,body[data-page=home] #sugerir{display:none}
+body:not([data-page=home]) #home{display:none}
+.home{background:var(--terra);color:#fff;min-height:100svh;display:flex;flex-direction:column;padding:0 max(5vw,16px) 48px;position:relative;overflow:hidden}
+.home .varal{margin-bottom:0}
+.homein{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px;width:100%;padding:clamp(24px,6vh,64px) 0}
+.hkick{margin:0;text-transform:uppercase;letter-spacing:.12em;font-weight:700;font-size:13px;color:var(--mostarda)}
+.home h1{font-size:clamp(44px,9vw,112px);line-height:.95;max-width:12ch}
+.hlede{font-size:clamp(17px,2vw,21px);max-width:58ch;margin:0;color:#f3e6d8}.hlede b{color:#fff}
+.hbtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:100%;max-width:820px;margin-top:10px}
+@media(max-width:640px){.hbtns{grid-template-columns:minmax(0,1fr)}}
+.hbtn{display:flex;flex-direction:column;gap:6px;padding:22px 24px;border-radius:22px;background:var(--mostarda);color:#2a1a00;text-decoration:none;border:3px solid #2a1a00;box-shadow:6px 6px 0 #2a1a00;transition:transform .15s,box-shadow .15s}
+.hbtn b{font-family:'Bowlby One',Archivo,sans-serif;font-weight:400;font-size:clamp(24px,3vw,32px);line-height:1}
+.hbtn span{font-size:15px;font-weight:600}
+.hbtn.alt{background:#f3e6d8}
+.hbtn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 #2a1a00}
+.hupd{margin:0;font-size:14px;color:#e9d9dc}
+.hsug{color:#fff;font-weight:700}
+.brand{display:inline-block;color:#f3e6d8;font-weight:700;text-decoration:none;margin-bottom:6px;min-height:32px}.brand:hover{text-decoration:underline}
+.swap{display:inline-block;margin:4px 0 6px;color:var(--mostarda);font-weight:700}
+</style>
 <header class="band top">
   <svg class="varal" viewBox="0 0 1200 58" preserveAspectRatio="none" aria-hidden="true">
     <defs><path id="bd" d="M0 0h34l-17 30z"/></defs>
@@ -81,8 +116,10 @@ html{scroll-behavior:smooth}#sugerir{scroll-margin-top:12px}
   </svg>
   <div class="wrap">
   <a class="divulgue" href="#sugerir">Divulgue seu evento</a>
-  <h1 class="sign">Sua agendinha cultural</h1>
-  <p class="lede">Show, teatro, dança, oficinas e feiras de artesanato em Ribeirão Preto, mais editais, captação por lei de incentivo e festivais com inscrições abertas para artistas.</p>
+  <a class="brand" href="#/">← Sua agendinha cultural</a>
+  <h1 class="sign" id="ptitle">Eventos culturais</h1>
+  <p class="lede" id="plede"></p>
+  <a class="swap" id="pswap" href="#/editais"></a>
   <div class="upd" id="upd">Carregando…</div>
   <div class="bar" id="chips" role="group" aria-label="Filtros"></div>
   <div class="bar"><input class="search" id="q" type="search" placeholder="Buscar por nome, local ou artista" aria-label="Buscar"></div>
@@ -249,19 +286,21 @@ const TODAY=ymd(new Date());
 const fmt=(s,o)=>{const d=pd(s);return d?d.toLocaleDateString('pt-BR',o):''};
 let mode='cal',items=[],sel=null,q='',canAdmin=false;
 let sb=null,base=[],extras=[],flyers={},hidden=new Set(),pendRows=[];
-let filt=new Set(Object.keys(CATS)),vert='all';
+let filt=new Set(Object.keys(CATS)),vert='all',page='eventos';
+const PAGES={eventos:{keys:GRUPOS[0][1],title:'Eventos culturais',lede:'Shows, teatro, dança, oficinas e feiras de artesanato em Ribeirão Preto.',swap:['#/editais','Ver editais abertos →']},editais:{keys:GRUPOS[1][1],title:'Editais abertos',lede:'Editais, captação por leis de incentivo, chamadas de festivais e oportunidades internacionais com inscrições abertas para artistas de todo o Brasil.',swap:['#/eventos','Ver eventos culturais em Ribeirão Preto →']}};
+const keys=()=>PAGES[page].keys;
 let month=new Date();month=new Date(month.getFullYear(),month.getMonth(),1);
 
 const isEd=t=>t==='edital'||t==='captacao'||t==='festival'||t==='internacional';
 function span(it){return isEd(it.tipo)?(it.continuo?[null,null]:[it.prazo,it.prazo]):[it.inicio,it.fim||it.inicio]}
-function vis(){return items.filter(it=>CATS[it.tipo]&&filt.has(it.tipo)&&(!isEd(it.tipo)||vert==='all'||vOf(it)===vert)&&(span(it)[0]||it.continuo)&&(!q||[it.titulo,it.local,it.descricao,it.area].join(' ').toLowerCase().includes(q)))}
+function vis(){return items.filter(it=>CATS[it.tipo]&&keys().includes(it.tipo)&&filt.has(it.tipo)&&(!isEd(it.tipo)||vert==='all'||vOf(it)===vert)&&(span(it)[0]||it.continuo)&&(!q||[it.titulo,it.local,it.descricao,it.area].join(' ').toLowerCase().includes(q)))}
 function on(it,day){const[s,e]=span(it);return !!s&&s<=day&&day<=e}
 
 function chips(){
-  const all=filt.size===Object.keys(CATS).length;
+  const all=filt.size===keys().length;
   const chip=k=>{const [n,c]=CATS[k];return `<button class="chip" data-k="${k}" aria-pressed="${filt.has(k)&&!all}" style="--k:var(${c})"><i></i>${n}</button>`};
-  $('#chips').innerHTML=`<div class="fgrp"><button class="chip todos" data-k="__all" aria-pressed="${all}" style="--k:#fffaf1"><i></i>Todos</button></div>`+GRUPOS.map(([g,ks],gi)=>{const only=!all&&filt.size===ks.length&&ks.every(k=>filt.has(k));return `<div class="fgrp" role="group" aria-label="${g}"><button class="flab" data-g="${gi}" aria-pressed="${only}">${g}</button><div class="fchips">${ks.map(chip).join('')}</div>${gi===1?vchips():''}</div>`}).join('');
-  $('#legend').innerHTML=Object.entries(CATS).map(([k,[n,c]])=>`<span style="--k:var(${c})"><i></i>${n}${isEd(k)?' (prazo)':''}</span>`).join('');
+  $('#chips').innerHTML=`<div class="fgrp"><button class="chip todos" data-k="__all" aria-pressed="${all}" style="--k:#fffaf1"><i></i>Todos</button></div>`+`<div class="fgrp" role="group" aria-label="Categorias"><div class="fchips">${keys().map(chip).join('')}</div>${page==='editais'?vchips():''}</div>`;
+  $('#legend').innerHTML=Object.entries(CATS).filter(([k])=>keys().includes(k)).map(([k,[n,c]])=>`<span style="--k:var(${c})"><i></i>${n}${isEd(k)?' (prazo)':''}</span>`).join('');
 }
 function vchips(){
   const eds=items.filter(it=>isEd(it.tipo)&&filt.has(it.tipo));
@@ -313,7 +352,7 @@ function list(){
     const ev=v.filter(it=>on(it,sel));
     h=ev.length?grp(sel,'',ev.sort((a,b)=>(a.hora||'').localeCompare(b.hora||''))):'';
   }else{
-    $('#lt').textContent=[...filt].every(isEd)?(filt.size===1?{edital:'Editais abertos',captacao:'Captação – Lei de incentivo',festival:'Inscrição para Festival',internacional:'Oportunidades internacionais'}[[...filt][0]]:'Inscrições abertas para artistas'):'Próximos eventos';
+    $('#lt').textContent=page==='editais'?(filt.size===1?{edital:'Editais abertos',captacao:'Captação – Lei de incentivo',festival:'Inscrição para Festival',internacional:'Oportunidades internacionais'}[[...filt][0]]:'Inscrições abertas'):'Próximos eventos';
     const ev=v.filter(it=>!isEd(it.tipo)&&span(it)[1]>=TODAY);
     const now=ev.filter(it=>it.inicio<TODAY).sort((a,b)=>span(a)[1].localeCompare(span(b)[1]));
     if(now.length)h+=grp(TODAY,'Em cartaz',now);
@@ -369,10 +408,9 @@ function setMode(m){mode=m;document.querySelectorAll('.vb').forEach(b=>b.setAttr
 document.querySelector('.views').addEventListener('click',e=>{const b=e.target.closest('.vb');if(b)setMode(b.dataset.v)});
 
 $('#chips').addEventListener('click',e=>{const vb=e.target.closest('.vchip');if(vb){vert=vb.dataset.v;try{localStorage.setItem('rp-vert',vert)}catch(_){}chips();render();return}
-  const gb=e.target.closest('.flab');if(gb){filt=new Set(GRUPOS[gb.dataset.g][1]);try{localStorage.setItem('rp-filt4',[...filt].join(','))}catch(_){}chips();render();return}
   const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.k;
-  if(k==='__all'){filt=new Set(Object.keys(CATS))}else if(filt.size===Object.keys(CATS).length){filt=new Set([k])}else if(filt.has(k)){filt.delete(k);if(!filt.size)filt=new Set(Object.keys(CATS))}else filt.add(k);
-  try{localStorage.setItem('rp-filt4',[...filt].join(','))}catch(_){}chips();render()});
+  const K=keys();if(k==='__all'){filt=new Set(K)}else if(filt.size===K.length){filt=new Set([k])}else if(filt.has(k)){filt.delete(k);if(!filt.size)filt=new Set(K)}else filt.add(k);
+  try{localStorage.setItem('rp-filt-'+page,[...filt].join(','))}catch(_){}chips();render()});
 $('#q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render()});
 $('#grid').addEventListener('click',e=>{const b=e.target.closest('.day[data-d]');if(!b)return;sel=b.dataset.d;render();if(matchMedia('(max-width:900px)').matches)$('#panel').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 $('#clear').addEventListener('click',()=>setMode('list'));
@@ -380,11 +418,20 @@ $('#prev').addEventListener('click',()=>{month=new Date(month.getFullYear(),mont
 $('#next').addEventListener('click',()=>{month=new Date(month.getFullYear(),month.getMonth()+1,1);cal()});
 $('#list').addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o)openM(o.dataset.open)});
 try{const v=localStorage.getItem('rp-vert');if(v&&(v==='all'||VERT[v]))vert=v}catch(_){}
-try{const s=localStorage.getItem('rp-filt4');if(s){const f=s.split(',').filter(k=>CATS[k]);if(f.length)filt=new Set(f)}}catch(_){}
-chips();let m0='cal';try{m0=localStorage.getItem('rp-mode')||'cal'}catch(_){}setMode(m0==='list'?'list':'cal');
+function loadFilt(){filt=new Set(keys());try{const s=localStorage.getItem('rp-filt-'+page);if(s){const f=s.split(',').filter(k=>keys().includes(k));if(f.length)filt=new Set(f)}}catch(_){}}
+function setPage(p){document.body.dataset.page=p;if(p==='home'){document.title='Sua agendinha cultural';return}
+  page=p;const P=PAGES[p];loadFilt();$('#ptitle').textContent=P.title;$('#plede').textContent=P.lede;$('#pswap').href=P.swap[0];$('#pswap').textContent=P.swap[1];document.title=P.title+' · Sua agendinha cultural';chips();render()}
+function route(){const h=location.hash;let p;
+  if(h==='#/editais')p='editais';else if(h==='#/eventos')p='eventos';else if(h===''||h==='#/'||h==='#')p='home';else p=document.body.dataset.page==='home'||!document.body.dataset.page?'eventos':document.body.dataset.page;
+  const prev=document.body.dataset.page;setPage(p);
+  if(h==='#sugerir')requestAnimationFrame(()=>$('#sugerir').scrollIntoView());else if(prev!==p)window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+{const f=document.querySelector('.top .folha');if(f)$('#home').append(f.cloneNode(true))}
+loadFilt();chips();let m0='cal';try{m0=localStorage.getItem('rp-mode')||'cal'}catch(_){}setMode(m0==='list'?'list':'cal');
+route();
 
 // bandeirinhas
-{const cols=['#e2a52b','#e5788e','#9aa07f','#f3e6d8','#6f9fd0','#c93f62'];let g='';for(let i=0;i<30;i++){const x=10+i*40,y=6+Math.sin(i/29*Math.PI*2)*8*-1+((x/1200)<.5?(x/600)*12:(1-(x-600)/600)*2);g+=`<use href="#bd" x="${x}" y="${y.toFixed(1)}" fill="${cols[i%cols.length]}"/>`}$('#flags').innerHTML=g}
+{const cols=['#e2a52b','#e5788e','#9aa07f','#f3e6d8','#6f9fd0','#c93f62'];let g='';for(let i=0;i<30;i++){const x=10+i*40,y=6+Math.sin(i/29*Math.PI*2)*8*-1+((x/1200)<.5?(x/600)*12:(1-(x-600)/600)*2);g+=`<use href="#bd" x="${x}" y="${y.toFixed(1)}" fill="${cols[i%cols.length]}"/>`}$('#flags').innerHTML=g;$('#flags2').innerHTML=g}
 // form
 const tipoSel=$('#f-tipo');
 tipoSel.addEventListener('change',()=>{const ed=isEd(tipoSel.value);document.querySelectorAll('.ev').forEach(x=>x.hidden=ed);document.querySelectorAll('.ed').forEach(x=>x.hidden=!ed)});
@@ -432,7 +479,7 @@ function merge(){
 }
 async function loadBase(){
   try{const r=await fetch('data/events.json',{cache:'no-cache'});if(!r.ok)throw 0;const j=await r.json();base=Array.isArray(j.items)?j.items:[];
-    $('#upd').textContent=j.atualizadoEm?'Atualizado em '+fmt(j.atualizadoEm,{day:'numeric',month:'long',year:'numeric'}):'';
+    $('#upd').textContent=j.atualizadoEm?'Atualizado em '+fmt(j.atualizadoEm,{day:'numeric',month:'long',year:'numeric'}):'';$('#hupd').textContent=$('#upd').textContent?$('#upd').textContent+' · atualizado toda segunda e quarta':'';
   }catch(_){if(!base.length)$('#list').innerHTML='<p class="empty">Não foi possível carregar a agenda agora. Verifique sua conexão.</p>'}
   merge();
 }
