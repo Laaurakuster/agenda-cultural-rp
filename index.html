@@ -225,7 +225,7 @@ footer{padding:64px max(5vw,16px) 36px;font-size:13px;color:#fff;background:var(
     <label class="ev">Horário<input id="f-hora" placeholder="20h" maxlength="40"></label>
     <label class="ev">Local<input id="f-local" maxlength="140"></label>
     <label class="ed" hidden>Inscrições até (em captação, deixe em branco se for fluxo contínuo)<input id="f-prazo" type="date"></label>
-    <label class="ed" hidden>Área<select id="f-vert"><option value="teatro">Teatro</option><option value="danca">Dança</option><option value="musica">Música</option><option value="audiovisual">Audiovisual</option><option value="artes-visuais">Artes plásticas e visuais</option><option value="literatura">Literatura</option><option value="acao-formativa">Ação formativa</option><option value="intercambio">Intercâmbio</option><option value="variado" selected>Variado (mais de uma área)</option></select></label>
+    <label class="ed" hidden>Linguagem artística<select id="f-vert"><option value="teatro">Teatro</option><option value="danca">Dança</option><option value="musica">Música</option><option value="audiovisual">Audiovisual</option><option value="artes-visuais">Artes plásticas e visuais</option><option value="literatura">Literatura</option><option value="acao-formativa">Ação formativa</option><option value="intercambio">Intercâmbio</option><option value="variado" selected>Variado (mais de uma área)</option></select></label>
     <label class="ed" hidden>Abrangência<input id="f-abr" placeholder="Nacional, SP, municipal…" maxlength="80"></label>
     <label>Preço / valor<input id="f-preco" placeholder="Gratuito, R$ 40, até R$ 50 mil…" maxlength="80"></label>
     <label>Link oficial<input id="f-link" type="url" placeholder="https://"></label>
@@ -270,14 +270,14 @@ const TODAY=ymd(new Date());
 const fmt=(s,o)=>{const d=pd(s);return d?d.toLocaleDateString('pt-BR',o):''};
 let mode='cal',items=[],sel=null,q='',canAdmin=false;
 let sb=null,base=[],extras=[],flyers={},hidden=new Set(),pendRows=[];
-let filt=new Set(Object.keys(CATS)),vert='all',page='eventos';
+let filt=new Set(Object.keys(CATS)),vert=new Set(),page='eventos';
 const PAGES={eventos:{keys:GRUPOS[0][1],title:'Eventos culturais',lede:'Shows, teatro, dança, oficinas e feiras de artesanato em Ribeirão Preto.',swap:['#/editais','Ver editais abertos →']},editais:{keys:GRUPOS[1][1],title:'Editais abertos',lede:'Editais, captação por leis de incentivo, chamadas de festivais e oportunidades internacionais com inscrições abertas para artistas de todo o Brasil.',swap:['#/eventos','Ver eventos culturais em Ribeirão Preto →']}};
 const keys=()=>PAGES[page].keys;
 let month=new Date();month=new Date(month.getFullYear(),month.getMonth(),1);
 
 const isEd=t=>t==='edital'||t==='captacao'||t==='festival'||t==='internacional';
 function span(it){return isEd(it.tipo)?(it.continuo?[null,null]:[it.prazo,it.prazo]):[it.inicio,it.fim||it.inicio]}
-function vis(){return items.filter(it=>CATS[it.tipo]&&keys().includes(it.tipo)&&filt.has(it.tipo)&&(!isEd(it.tipo)||vert==='all'||vOf(it)===vert)&&(span(it)[0]||it.continuo)&&(!q||[it.titulo,it.local,it.descricao,it.area].join(' ').toLowerCase().includes(q)))}
+function vis(){return items.filter(it=>CATS[it.tipo]&&keys().includes(it.tipo)&&filt.has(it.tipo)&&(!isEd(it.tipo)||!vert.size||vert.has(vOf(it)))&&(span(it)[0]||it.continuo)&&(!q||[it.titulo,it.local,it.descricao,it.area].join(' ').toLowerCase().includes(q)))}
 function on(it,day){const[s,e]=span(it);return !!s&&s<=day&&day<=e}
 
 function chips(){
@@ -290,9 +290,9 @@ function vchips(){
   const eds=items.filter(it=>isEd(it.tipo)&&filt.has(it.tipo));
   if(![...filt].some(isEd)||!eds.length)return '';
   const n={};eds.forEach(it=>{const k=vOf(it);n[k]=(n[k]||0)+1});
-  if(vert!=='all'&&!n[vert])n[vert]=0;
-  const b=(k,l,c)=>`<button class="vchip" data-v="${k}" aria-pressed="${vert===k}">${l}${c!=null?` <span>${c}</span>`:''}</button>`;
-  return `<div class="vrow" role="group" aria-label="Área das inscrições"><span class="vlab">Área:</span>${b('all','Todas')}${Object.keys(VERT).filter(k=>k in n).map(k=>b(k,VERT[k],n[k])).join('')}</div>`;
+  vert.forEach(k=>{if(!n[k])n[k]=0});
+  const b=(k,l,c)=>`<button class="vchip" data-v="${k}" aria-pressed="${k==='all'?!vert.size:vert.has(k)}">${l}${c!=null?` <span>${c}</span>`:''}</button>`;
+  return `<div class="vrow" role="group" aria-label="Linguagem artística do edital"><span class="vlab">Linguagem artística do edital:</span>${b('all','Todas')}${Object.keys(VERT).filter(k=>k in n).map(k=>b(k,VERT[k],n[k])).join('')}</div>`;
 }
 function cal(){
   $('#mlabel').textContent=month.toLocaleDateString('pt-BR',{month:'long',year:'numeric'}).replace(/^./,c=>c.toUpperCase());
@@ -361,7 +361,7 @@ function modal(){
   const t=$('#m-tag');t.textContent=it.area||n;t.style.setProperty('--k',`var(${c})`);
   $('#m-t').textContent=it.titulo||'';
   const f=[];
-  if(isEd(it.tipo)){f.push(['Área',VERT[vOf(it)]]);f.push(['Inscrições',it.continuo?'Contínuas (sem prazo fixo)':'até '+fmt(it.prazo,{day:'numeric',month:'long',year:'numeric'})]);if(it.leis)f.push(['Leis aceitas',it.leis]);if(it.abrangencia)f.push(['Abrangência',it.abrangencia])}
+  if(isEd(it.tipo)){f.push(['Linguagem artística',VERT[vOf(it)]]);f.push(['Inscrições',it.continuo?'Contínuas (sem prazo fixo)':'até '+fmt(it.prazo,{day:'numeric',month:'long',year:'numeric'})]);if(it.leis)f.push(['Leis aceitas',it.leis]);if(it.abrangencia)f.push(['Abrangência',it.abrangencia])}
   else{f.push(['Quando',it.fim&&it.fim!==it.inicio?fmt(it.inicio,{day:'numeric',month:'long'})+' a '+fmt(it.fim,{day:'numeric',month:'long'}):fmt(it.inicio,{weekday:'long',day:'numeric',month:'long'})]);if(it.hora)f.push(['Horário',it.hora]);if(it.local)f.push(['Onde',it.local])}
   if(it.preco)f.push([isEd(it.tipo)?'Valor':'Entrada',it.preco]);
   $('#m-facts').innerHTML=f.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');
@@ -391,7 +391,7 @@ function confirmBox(b){if(b.dataset.c){return true}b.dataset.c='1';b.textContent
 function setMode(m){mode=m;document.querySelectorAll('.vb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===m));$('#calbox').hidden=m!=='cal';sel=m==='cal'?(sel||TODAY):null;if(m==='cal'){const d=pd(sel);month=new Date(d.getFullYear(),d.getMonth(),1)}try{localStorage.setItem('rp-mode',m)}catch(_){}render()}
 document.querySelector('.views').addEventListener('click',e=>{const b=e.target.closest('.vb');if(b)setMode(b.dataset.v)});
 
-$('#chips').addEventListener('click',e=>{const vb=e.target.closest('.vchip');if(vb){vert=vb.dataset.v;try{localStorage.setItem('rp-vert',vert)}catch(_){}chips();render();return}
+$('#chips').addEventListener('click',e=>{const vb=e.target.closest('.vchip');if(vb){const v=vb.dataset.v;if(v==='all')vert.clear();else if(vert.has(v))vert.delete(v);else vert.add(v);try{localStorage.setItem('rp-vert',[...vert].join(','))}catch(_){}chips();render();return}
   const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.k;
   const K=keys();if(k==='__all'){filt=new Set(K)}else if(filt.size===K.length){filt=new Set([k])}else if(filt.has(k)){filt.delete(k);if(!filt.size)filt=new Set(K)}else filt.add(k);
   try{localStorage.setItem('rp-filt-'+page,[...filt].join(','))}catch(_){}chips();render()});
@@ -401,7 +401,7 @@ $('#clear').addEventListener('click',()=>setMode('list'));
 $('#prev').addEventListener('click',()=>{month=new Date(month.getFullYear(),month.getMonth()-1,1);cal()});
 $('#next').addEventListener('click',()=>{month=new Date(month.getFullYear(),month.getMonth()+1,1);cal()});
 $('#list').addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o)openM(o.dataset.open)});
-try{const v=localStorage.getItem('rp-vert');if(v&&(v==='all'||VERT[v]))vert=v}catch(_){}
+try{const v=localStorage.getItem('rp-vert');if(v)vert=new Set(v.split(',').filter(k=>VERT[k]))}catch(_){}
 function loadFilt(){filt=new Set(keys());try{const s=localStorage.getItem('rp-filt-'+page);if(s){const f=s.split(',').filter(k=>keys().includes(k));if(f.length)filt=new Set(f)}}catch(_){}}
 function setPage(p){document.body.dataset.page=p;if(p==='home'){document.title='Sua agendinha cultural';return}
   page=p;const P=PAGES[p];loadFilt();$('#ptitle').textContent=P.title;$('#plede').textContent=P.lede;$('#pswap').href=P.swap[0];$('#pswap').textContent=P.swap[1];document.title=P.title+' · Sua agendinha cultural';chips();render()}
